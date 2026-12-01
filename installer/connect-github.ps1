@@ -18,11 +18,15 @@ if (Test-Path (Join-Path $root '.release-token')) {
   if ($ign -notmatch '\.release-token') { throw '.release-token is not in .gitignore. Stopping so your token never goes online.' }
 }
 
-Write-Host ''
-Write-Host 'Step 1: make the repo on GitHub (if you have not already):'
-Write-Host '  Repository name: falar   -   Public   -   do NOT tick "Add a README"'
-Start-Process 'https://github.com/new?name=falar&visibility=public'
-Read-Host 'Press Enter when the repo exists'
+# Step 1: the repo on GitHub. If it already exists, no questions.
+& git ls-remote $repoUrl *> $null
+if ($LASTEXITCODE -ne 0) {
+  Write-Host ''
+  Write-Host 'Step 1: make the repo on GitHub:'
+  Write-Host '  Repository name: falar   -   Public   -   do NOT tick "Add a README"'
+  Write-Host '  https://github.com/new?name=falar&visibility=public'
+  Read-Host 'Press Enter when the repo exists'
+}
 
 if (-not (Test-Path (Join-Path $root '.git'))) {
   Run 'init -b main'
@@ -37,9 +41,9 @@ Write-Host 'Uploading (a GitHub login window may pop up the first time)...'
 Run 'push -u origin main'
 
 Write-Host ''
-Write-Host 'Step 2: turn on GitHub Pages in the page that opens:'
+Write-Host 'Uploaded! Step 2 (once): turn on GitHub Pages:'
 Write-Host '  Source: Deploy from a branch  -  Branch: main  /  (root)  -  Save'
-Start-Process 'https://github.com/Firejason75/falar/settings/pages'
+Write-Host '  https://github.com/Firejason75/falar/settings/pages'
 Write-Host ''
 Write-Host 'In a minute or two Falar is live at  https://firejason75.github.io/falar/'
 Write-Host 'Open that on your phone:  Android: Chrome menu -> Install app   iPhone: Safari Share -> Add to Home Screen'
