@@ -1,0 +1,3 @@
+dist/
+desktop/electron/
+.release-token

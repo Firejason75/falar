@@ -1,0 +1,10 @@
+{
+  "name": "falar",
+  "productName": "Falar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Falar: learn European Portuguese, the way they speak in Portugal.",
+  "main": "main.js",
+  "scripts": { "start": "electron ." },
+  "devDependencies": { "electron": "^33.0.0" }
+}
