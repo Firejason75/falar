@@ -106,7 +106,8 @@
     const v = F.webVersion ? ` · version ${esc(F.webVersion)}` : "";
     if (standalone()) return `<section class="card"><h3>📱 Phone app</h3><p class="muted">Installed ✓${v}. Updates come by themselves whenever Falar opens with internet.</p></section>`;
     return `<section class="card"><h3>📱 Phone app</h3><p class="muted">Install Falar on your home screen. It opens like a normal app, works offline and updates by itself${v}.</p>
-      ${canOfferInstall() ? `<button class="btn primary" data-install>📲 Install Falar</button>` : `<p class="muted small">Open <b>${esc(F.PUBLIC_URL)}</b> on your phone: Chrome menu ⋮ → <b>Install app</b> (Android), or Safari Share → <b>Add to Home Screen</b> (iPhone).</p>`}</section>`;
+      ${canOfferInstall() ? `<button class="btn primary" data-install>📲 Install Falar</button>` : `<p class="muted small">Open <b>${esc(F.PUBLIC_URL)}</b> on your phone: Chrome menu ⋮ → <b>Install app</b> (Android), or Safari Share → <b>Add to Home Screen</b> (iPhone).</p>`}
+      ${!isIOS ? `<p class="muted small">Android: you can also get the <a href="${esc(F.PUBLIC_URL)}downloads/Falar.apk">Falar APK</a>.</p>` : ""}</section>`;
   }
   async function checkWebVersion() {
     if (F.desktop || !/^https?:$/.test(location.protocol)) return;

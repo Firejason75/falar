@@ -1,3 +1,5 @@
 dist/
 desktop/electron/
 .release-token
+# Android signing key and build files: keep private, never upload
+android/
